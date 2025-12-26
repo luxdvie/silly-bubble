@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .background-orbs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite ease-in-out;
+            backdrop-filter: blur(40px);
+        }
+
+        .orb:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            left: -150px;
+            animation-delay: 0s;
+        }
+
+        .orb:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: 5s;
+        }
+
+        .orb:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            top: 50%;
+            right: 10%;
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(50px, -50px) scale(1.1);
+            }
+            66% {
+                transform: translate(-50px, 50px) scale(0.9);
+            }
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 40px 60px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                        inset 0 0 40px rgba(255, 255, 255, 0.05);
+            max-width: 95vw;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .bubble-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .bubble {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.6),
+                        0 0 30px rgba(240, 147, 251, 0.5),
+                        inset 0 -8px 16px rgba(0, 0, 0, 0.3),
+                        inset 0 8px 16px rgba(255, 255, 255, 0.2),
+                        inset 0 0 20px rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            filter: saturate(1.3) brightness(1.1);
+        }
+
+        .bubble::before {
+            content: '';
+            position: absolute;
+            top: 3%;
+            left: 8%;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle at 20% 20%,
+                        rgba(255, 255, 255, 1) 0%,
+                        rgba(255, 255, 255, 0.9) 20%,
+                        rgba(255, 255, 255, 0.6) 40%,
+                        rgba(255, 255, 255, 0.3) 60%,
+                        transparent 80%);
+            border-radius: 50%;
+            filter: blur(25px);
+            animation: shimmer 1.5s infinite alternate;
+        }
+
+        @keyframes shimmer {
+            0% {
+                opacity: 0.9;
+                filter: blur(25px);
+                transform: scale(1);
+            }
+            100% {
+                opacity: 1;
+                filter: blur(18px);
+                transform: scale(1.05);
+            }
+        }
+
+        .bubble::after {
+            content: '';
+            position: absolute;
+            bottom: 12%;
+            right: 18%;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle,
+                        rgba(255, 255, 255, 0.95) 0%,
+                        rgba(255, 255, 255, 0.6) 40%,
+                        rgba(255, 255, 255, 0.2) 60%,
+                        transparent 75%);
+            border-radius: 50%;
+            filter: blur(15px);
+            animation: shimmer 1.8s infinite alternate;
+            animation-delay: 0.5s;
+        }
+
+        .bubble:hover {
+            transform: scale(1.1);
+        }
+
+        .bubble.vibrating {
+            animation: vibrate 0.1s infinite, pulse 0.5s infinite alternate;
+        }
+
+        @keyframes vibrate {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-20px, 20px) rotate(-10deg); }
+            50% { transform: translate(20px, -20px) rotate(10deg); }
+            75% { transform: translate(-20px, -20px) rotate(-8deg); }
+            100% { transform: translate(20px, 20px) rotate(8deg); }
+        }
+
+        @keyframes pulse {
+            from {
+                box-shadow: 0 20px 60px rgba(245, 87, 108, 0.4),
+                            0 0 80px rgba(240, 147, 251, 0.3);
+            }
+            to {
+                box-shadow: 0 20px 80px rgba(245, 87, 108, 0.6),
+                            0 0 120px rgba(240, 147, 251, 0.5);
+            }
+        }
+
+        h1 {
+            color: white;
+            font-size: 3.5em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #fff, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .controls {
+            margin-top: 40px;
+        }
+
+        button {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+            color: #764ba2;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(118, 75, 162, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0) scale(1);
+        }
+
+        .status {
+            color: white;
+            font-size: 1.6em;
+            margin-top: 30px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .particle {
+            position: fixed;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.6));
+            border-radius: 50%;
+            pointer-events: none;
+            animation: spray 3s ease-out forwards;
+            box-shadow: 0 0 150px rgba(255, 255, 255, 1), 0 0 300px rgba(255, 255, 255, 0.8);
+            z-index: 9999;
+        }
+
+        @keyframes spray {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0.3);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+    <div class="container">
+        <h1>🫧 Bubble App</h1>
+        <div class="bubble-grid" id="bubbleGrid"></div>
+        <div class="controls">
+            <button id="vibrateBtn">Start Vibration</button>
+        </div>
+        <div class="status" id="status">Ready to vibrate</div>
+    </div>
+
+    <audio id="overture" loop>
+        <source src="https://ia802606.us.archive.org/35/items/PeterTchaikovsky-1812Overture/Tchaikovsky-1812Overture.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const bubbleGrid = document.getElementById('bubbleGrid');
+        const vibrateBtn = document.getElementById('vibrateBtn');
+        const status = document.getElementById('status');
+        const overture = document.getElementById('overture');
+        let isVibrating = false;
+        const bubbles = [];
+        let particleInterval;
+
+        // Create 12 bubbles
+        for (let i = 0; i < 12; i++) {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.id = 'bubble' + i;
+            bubbleGrid.appendChild(bubble);
+            bubbles.push(bubble);
+            bubble.addEventListener('click', toggleVibration);
+        }
+
+        function createParticles(bubbleElement) {
+            const rect = bubbleElement.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 10; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                const spreadAngle = (Math.random() - 0.5) * Math.PI * 0.6;
+                const upwardAngle = -Math.PI / 2 + spreadAngle;
+                const velocity = 1500 + Math.random() * 2000;
+                const tx = Math.cos(upwardAngle) * velocity * 0.4;
+                const ty = Math.sin(upwardAngle) * velocity;
+
+                particle.style.left = centerX + 'px';
+                particle.style.top = centerY + 'px';
+                particle.style.setProperty('--tx', tx + 'px');
+                particle.style.setProperty('--ty', ty + 'px');
+
+                document.body.appendChild(particle);
+
+                setTimeout(() => particle.remove(), 3000);
+            }
+        }
+
+        function continuousSpray() {
+            bubbles.forEach(b => createParticles(b));
+        }
+
+        function toggleVibration() {
+            isVibrating = !isVibrating;
+
+            if (isVibrating) {
+                bubbles.forEach(b => b.classList.add('vibrating'));
+                vibrateBtn.textContent = 'Stop Vibration';
+                status.textContent = '✨ Vibrating! ✨';
+
+                if ('vibrate' in navigator) {
+                    navigator.vibrate([100, 50, 100, 50, 100]);
+                }
+
+                overture.play();
+                continuousSpray();
+                particleInterval = setInterval(continuousSpray, 1000);
+            } else {
+                bubbles.forEach(b => b.classList.remove('vibrating'));
+                vibrateBtn.textContent = 'Start Vibration';
+                status.textContent = 'Ready to vibrate';
+
+                if ('vibrate' in navigator) {
+                    navigator.vibrate(0);
+                }
+
+                overture.pause();
+                overture.currentTime = 0;
+                clearInterval(particleInterval);
+            }
+        }
+
+        vibrateBtn.addEventListener('click', toggleVibration);
+    </script>
+</body>
+</html>

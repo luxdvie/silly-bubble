@@ -1,0 +1,13 @@
+{
+  "name": "bubble-app",
+  "version": "1.0.0",
+  "description": "A vibrating bubble app",
+  "main": "src/server.js",
+  "scripts": {
+    "bubble": "python3 app.py",
+    "bubble-node": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
